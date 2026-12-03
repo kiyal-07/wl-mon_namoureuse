@@ -1,0 +1,242 @@
+/* =========================
+   WEB&LOVE - IDENTITÉ VISUELLE
+========================= */
+
+:root {
+  --violet: #e0b857; /* titre, bordures, bouton : or doux */
+  --violet-dark: #a4161a; /* cases, bouton Fermer : rouge Noël */
+  --violet-deep: #0a0a0a; /* fond de page, texte du message */
+  --violet-light: #fff8ee; /* fond de la fenêtre */
+  --lavande: rgba(224, 184, 87, 0.15); /* cases verrouillées */
+  --mauve: #1f5a3f; /* survol : vert sapin */
+  --lilas: #f3deb0; /* bordure de la fenêtre */
+  --rose-light: rgba(224, 184, 87, 0.25); /* survol des cases verrouillées */
+  --creme: #fdf3e3;
+}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  font-family: Georgia, serif;
+  color: var(--creme);
+  background: var(--violet-deep);
+  padding: 40px 20px;
+  text-align: center;
+  position: relative;
+  isolation: isolate;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+
+  background-image: url("picture/noel.jpg");
+  inset: -10vh 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0.3;
+  z-index: -1;
+}
+
+/* TITRE */
+
+h1 {
+  text-transform: uppercase;
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  letter-spacing: 5px;
+  color: var(--violet);
+  margin-bottom: 15px;
+}
+
+h1 span {
+  text-transform: capitalize;
+  color: var(--creme);
+}
+#acceuil {
+  text-transform: uppercase;
+}
+#boostDiv {
+  width: 100%;
+  max-width: 650px;
+  margin: 20px auto;
+  padding: 0;
+  overflow: hidden;
+  border: 2px solid var(--violet);
+  border-radius: 15px;
+  background: var(--violet-dark);
+
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 8px rgba(84, 35, 43, 0.15);
+}
+#boostDiv #boost {
+  font-weight: bold;
+  display: block;
+  padding: 15px;
+  color: var(--creme);
+  text-decoration: none;
+}
+#phrase-boost {
+  font-size: 1.2rem;
+  color: var(--creme);
+  max-width: 400px;
+  margin: 20px auto 0 auto;
+  min-height: 4.5em;
+}
+/* CALENDRIER */
+
+#calendrier {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  max-width: 650px;
+  margin: 40px auto;
+}
+
+/* CASES */
+
+.caseJour {
+  background: var(--violet-dark);
+  border: 2px solid var(--violet);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1 / 1;
+  font-size: 1.6rem;
+  font-weight: bold;
+  cursor: pointer;
+  border-radius: 15px;
+  color: var(--creme);
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 8px rgba(84, 35, 43, 0.15);
+}
+
+/* CASES VERROUILLÉES */
+
+.verrouillage {
+  background: var(--lavande);
+  color: rgba(253, 243, 227, 0.45);
+  border-color: var(--lavande);
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* FENÊTRE DES MESSAGES */
+
+#modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 10, 10, 0.75);
+  backdrop-filter: blur(5px);
+  padding: 20px;
+}
+
+#modal.visible {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+/* CONTENU DE LA FENÊTRE */
+
+.box {
+  background: var(--violet-light);
+  max-height: 80vh;
+  overflow-y: auto;
+  width: 100%;
+  max-width: 420px;
+  padding: 40px 25px;
+  border: 2px solid var(--lilas);
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+  animation: apparition 0.3s ease;
+}
+
+#texte-message {
+  white-space: pre-line;
+  padding: 10px;
+  font-size: 1.25rem;
+  line-height: 1.7;
+  color: var(--violet-deep);
+  margin-bottom: 25px;
+}
+#messageFinal {
+  white-space: pre-line;
+  font-weight: bold;
+}
+
+#fermer {
+  background: var(--violet-dark);
+  color: var(--creme);
+  border: none;
+  padding: 12px 30px;
+  border-radius: 30px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+@keyframes apparition {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* RESPONSIVE */
+@media (hover: hover) {
+  #boostDiv:hover {
+    background: var(--violet);
+  }
+  #boostDiv:hover #boost {
+    color: var(--violet-dark);
+  }
+
+  .caseJour:hover {
+    transform: translateY(-6px);
+    background: var(--mauve);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
+  }
+  .verrouillage:hover {
+    transform: none;
+    background: var(--rose-light);
+  }
+  #fermer:hover {
+    background: var(--creme);
+    color: var(--violet-dark);
+    transform: scale(1.05);
+  }
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 30px 15px;
+  }
+
+  .caseJour {
+    font-size: 1.3rem;
+    border-radius: 12px;
+  }
+
+  .box {
+    padding: 30px 20px;
+  }
+}
+
+@media (min-width: 601px) {
+  #calendrier {
+    grid-template-columns: repeat(6, 1fr);
+    gap: 15px;
+  }
+}
